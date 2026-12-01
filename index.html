@@ -99,6 +99,7 @@ details[open] summary::after{content:"–"}
 details p{color:var(--mute);margin-top:10px;max-width:60em}
 .faq{max-width:860px;margin-top:24px}
 footer{padding:32px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.legal{max-width:1240px;margin:0 auto 18px;font-size:13px;line-height:1.6;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #confirm{min-height:100vh;display:none;place-items:center;padding:24px;background:radial-gradient(ellipse 60% 50% at 50% 40%,#ffffff14,transparent 70%)}
 .card{max-width:520px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,48px);box-shadow:0 40px 80px #0009}
@@ -180,7 +181,7 @@ body.cf #site{display:none}body.cf #confirm{display:grid}
   <div class="tgband"><div><h3 data-t="tgH"></h3><p data-t="tgS"></p></div><a class="btn main" href="https://t.me/MuseMusicc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="tgi"><path d="M21.4 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM8.9 14.1l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7-.3 3.4-1.8-4.7z"/></svg><span data-t="tgB"></span></a></div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Muse · <a href="https://t.me/MuseMusicc" target="_blank" rel="noopener">Telegram @MuseMusicc</a></span><span data-t="foot"></span></div></footer>
+<footer><p class="legal" data-t="legal"></p><div class="wrap"><span>© 2026 Muse · <a href="https://t.me/MuseMusicc" target="_blank" rel="noopener">Telegram @MuseMusicc</a></span><span data-t="foot"></span></div></footer>
 </div>
 
 <main id="confirm">
@@ -215,28 +216,29 @@ ru:{navF:"Возможности",navQ:"Вопросы",navD:"Скачать",
  ly1:"Город уснул, и только мы",ly2:"слышим, как гудят огни",ly3:"до утра ещё далеко",k1:"Моя волна",k2:"Скорость 0.85×",k3:"Тон −2",
  fH:"Всё, что нужно для музыки",fS:"Muse собирает музыку из нескольких источников в одном окне, а звук настраивается прямо во время воспроизведения.",
  dH:"Скачать Muse",dS:"Установщик или portable-версия для Windows. Новые версии появляются на этой странице.",dB:"Скачать Muse",dN:"Последняя версия для Windows на GitHub.",
- s1:"Система",s1v:"Windows 10 и 11, 64-бит",s2:"Варианты",s2v:"Установщик или архив",s3:"Цена",s3v:"Бесплатно",s4:"Регистрация",s4v:"Не нужна",
+ s1:"Система",s1v:"Windows 10 и 11, 64-бит",s2:"Обновления",s2v:"Автоматически",s3:"Цена",s3v:"Бесплатно",s4:"Регистрация",s4v:"Не нужна",
  st1:"Скачайте Muse-Setup-win64.exe и установите, или распакуйте Muse-portable-win64.zip и держите все файлы в одной папке.",
  st2:"Запустите Muse. Если SmartScreen предупредит о неизвестном издателе, нажмите «Подробнее» и «Выполнить в любом случае».",
  st3:"Готово. Когда выйдет новая версия, Muse сама предложит обновиться одной кнопкой.",
- qH:"Вопросы",tgH:"Muse в Telegram",tgS:"Новые версии, планы и ответы на вопросы. Пишите, чего не хватает в плеере.",tgB:"Открыть канал",foot:"Треки в макете плеера придуманы для примера",
+ qH:"Вопросы",legal:"Muse — бесплатный некоммерческий проект. Приложение не хранит и не распространяет музыку: оно воспроизводит треки, которые уже опубликованы на сторонних площадках. Пользователь сам отвечает за соблюдение авторских прав и правил этих площадок. Muse не связан с SoundCloud, YouTube, Spotify, Яндекс Музыкой, VK и Apple Music; их названия принадлежат владельцам.",tgH:"Muse в Telegram",tgS:"Новые версии, планы и ответы на вопросы. Пишите, чего не хватает в плеере.",tgB:"Открыть канал",foot:"Треки в макете плеера придуманы для примера",
  cfOk:"Почта подтверждена",cfOkT:"Аккаунт Muse готов. Вернитесь в приложение, откройте «Профиль» и войдите с той же почтой и паролем.",
  cfErr:"Ссылка не сработала",cfExp:"Ссылку уже открывали или прошло слишком много времени. Попробуйте просто войти в Muse, а если не пустит, зарегистрируйтесь заново.",
  cfFail:"Не удалось подтвердить почту: {e}. Попробуйте ещё раз из приложения Muse.",cfHome:"На сайт Muse",cfClose:"Эту вкладку можно закрыть.",
  title:"Muse — музыкальный плеер",cfTitle:"Muse — подтверждение почты",logo:"Логотип Muse",
  tracks:["Ночной город","Северный свет","Пыль и неон","Тёплый шум","Волны"],
  feats:[["Один поиск по пяти площадкам","SoundCloud, YouTube Music, YouTube, Spotify и Яндекс Музыка в одной выдаче. Если трек есть на SoundCloud, играет оттуда, если нет, Muse найдёт его на YouTube."],
-  ["Слушайте без скачивания","Трек стартует через 1–2 секунды из временного кэша до 2 ГБ. Навсегда файл сохраняет только кнопка «Скачать»."],
+  ["Быстрый старт, только полные треки","Трек начинает играть почти сразу, без скачивания: временный кэш до 2 ГБ. Обрезанные превью Muse пропускает и находит полную версию."],
   ["Моя волна","Бесконечный поток по вашим лайкам и прослушиваниям, с выбором жанра и настроения."],
   ["Скорость, тон и эквалайзер","Скорость от 0.25× до 4×, тон ±12, эквалайзер, реверб, бас и готовые пресеты Slowed и Nightcore."],
-  ["Тексты на весь экран","Синхронные тексты из LRCLIB в полноэкранном режиме. Нет текста? Вставьте свой и расставьте строки клавишей Enter."],
-  ["Импорт из VK и автообновление","Перенесите свои плейлисты из VK за пару кликов. Новые версии Muse ставит сама, а интерфейс есть на русском и английском."]],
+  ["Полный экран в ритм музыки","Визуализация, которая двигается в такт треку, и синхронные тексты из LRCLIB. Нет текста? Вставьте свой и расставьте строки клавишей Enter."],
+  ["Импорт плейлистов отовсюду","Вставьте ссылку на плейлист Spotify, Яндекс Музыки, SoundCloud, YouTube, Bandcamp и других площадок, а из VK и Apple Music просто список треков."]],
  faq:[["Куда пропадают треки, которые я не скачивал?","Они лежат во временном кэше до 2 ГБ, самые старые удаляются сами. Если трек снова понадобится, Muse загрузит его заново за пару секунд."],
   ["Лайк скачивает трек?","Нет. Лайк и плейлист только запоминают трек в библиотеке. Скачивает лишь кнопка «Скачать» в меню трека (правый клик)."],
   ["Нужна ли регистрация?","Нет. Muse работает без аккаунта: библиотека, лайки и плейлисты хранятся на вашем компьютере."],
   ["Почему трек с Яндекса играет с YouTube?","Яндекс отдаёт звук только подписчикам. Muse находит тот же трек на SoundCloud или YouTube и играет оттуда. Защиту площадок Muse не обходит."],
   ["Как обновлять Muse?","Ничего скачивать заново не нужно. Muse сама проверяет новые версии и предлагает обновиться одной кнопкой."],
   ["Windows пишет «Система Windows защитила ваш компьютер»","Это стандартное предупреждение SmartScreen для приложений без платной цифровой подписи. Нажмите «Подробнее», затем «Выполнить в любом случае»."],
+  ["Muse хранит или раздаёт музыку?","Нет. Muse не хранит и не распространяет музыку, а воспроизводит треки с открытых площадок. За соблюдение авторских прав и правил этих площадок отвечает сам пользователь."],
   ["Будет ли версия для macOS или телефона?","Сейчас Muse работает на Windows. Другие платформы могут появиться позже."]]},
 en:{navF:"Features",navQ:"FAQ",navD:"Download",
  lead:"A music player for Windows that searches SoundCloud, YouTube, Spotify and Yandex Music at once, starts playing in a couple of seconds and doesn't fill up your disk.",
@@ -244,28 +246,29 @@ en:{navF:"Features",navQ:"FAQ",navD:"Download",
  ly1:"The city sleeps, and only we",ly2:"can hear the street lights hum",ly3:"the morning's still so far",k1:"My Wave",k2:"Speed 0.85×",k3:"Pitch −2",
  fH:"Everything you need for music",fS:"Muse brings music from several sources into one window, and you can shape the sound while it plays.",
  dH:"Download Muse",dS:"Installer or portable version for Windows. New versions appear on this page.",dB:"Download Muse",dN:"Latest Windows version on GitHub.",
- s1:"System",s1v:"Windows 10 and 11, 64-bit",s2:"Options",s2v:"Installer or archive",s3:"Price",s3v:"Free",s4:"Sign-up",s4v:"Not needed",
+ s1:"System",s1v:"Windows 10 and 11, 64-bit",s2:"Updates",s2v:"Automatic",s3:"Price",s3v:"Free",s4:"Sign-up",s4v:"Not needed",
  st1:"Download Muse-Setup-win64.exe and install it, or unzip Muse-portable-win64.zip and keep all the files in one folder.",
  st2:"Run Muse. If SmartScreen warns about an unknown publisher, click “More info” and “Run anyway”.",
  st3:"That's it. When a new version comes out, Muse offers to update in one click.",
- qH:"FAQ",tgH:"Muse on Telegram",tgS:"New versions, plans and answers to your questions. Tell us what the player is missing.",tgB:"Open the channel",foot:"Tracks in the player mock-up are made up for illustration",
+ qH:"FAQ",legal:"Muse is a free, non-commercial project. The app doesn't store or distribute music: it plays tracks already published on third-party platforms. Users are responsible for respecting copyright and the rules of those platforms. Muse is not affiliated with SoundCloud, YouTube, Spotify, Yandex Music, VK or Apple Music; their names belong to their owners.",tgH:"Muse on Telegram",tgS:"New versions, plans and answers to your questions. Tell us what the player is missing.",tgB:"Open the channel",foot:"Tracks in the player mock-up are made up for illustration",
  cfOk:"Email confirmed",cfOkT:"Your Muse account is ready. Go back to the app, open “Profile” and sign in with the same email and password.",
  cfErr:"The link didn't work",cfExp:"The link was already used or has expired. Try signing in to Muse; if that fails, sign up again.",
  cfFail:"Couldn't confirm your email: {e}. Please try again from the Muse app.",cfHome:"Go to the Muse site",cfClose:"You can close this tab.",
  title:"Muse — music player",cfTitle:"Muse — email confirmation",logo:"Muse logo",
  tracks:["Night City","Northern Light","Dust and Neon","Warm Noise","Waves"],
  feats:[["One search, five platforms","SoundCloud, YouTube Music, YouTube, Spotify and Yandex Music in one list. If a track is on SoundCloud it plays from there; if not, Muse finds it on YouTube."],
-  ["Listen without downloading","Tracks start in 1–2 seconds from a temporary cache of up to 2 GB. Only the “Download” button saves a file for good."],
+  ["Fast start, full tracks only","Tracks start almost instantly without downloading, from a temporary cache of up to 2 GB. Muse skips cut-down previews and finds the full version."],
   ["My Wave","An endless stream based on your likes and plays, with genre and mood options."],
   ["Speed, pitch and EQ","Speed from 0.25× to 4×, pitch ±12, equalizer, reverb, bass and Slowed and Nightcore presets."],
-  ["Full-screen lyrics","Synced lyrics from LRCLIB in full screen. No lyrics? Paste your own and time the lines with the Enter key."],
-  ["VK import and auto-update","Bring your VK playlists over in a couple of clicks. Muse installs new versions itself, and the interface comes in Russian and English."]],
+  ["Full screen that moves to the beat","A visualizer that pulses with the track, plus synced lyrics from LRCLIB. No lyrics? Paste your own and time the lines with the Enter key."],
+  ["Import playlists from anywhere","Paste a playlist link from Spotify, Yandex Music, SoundCloud, YouTube, Bandcamp and more, or just a track list from VK and Apple Music."]],
  faq:[["Where do tracks I didn't download go?","They stay in a temporary cache of up to 2 GB, and the oldest are removed automatically. If you need a track again, Muse fetches it in a couple of seconds."],
   ["Does liking a track download it?","No. Likes and playlists only save the track to your library. Only the “Download” button in the track menu (right-click) downloads it."],
   ["Do I need an account?","No. Muse works without one: your library, likes and playlists are stored on your computer."],
   ["Why does a Yandex track play from YouTube?","Yandex only streams audio to subscribers. Muse finds the same track on SoundCloud or YouTube and plays it from there. Muse doesn't bypass any platform protection."],
   ["How do I update Muse?","No need to download anything again. Muse checks for new versions and updates in one click."],
   ["Windows says “Windows protected your PC”","That's the standard SmartScreen warning for apps without a paid code-signing certificate. Click “More info”, then “Run anyway”."],
+  ["Does Muse store or distribute music?","No. Muse doesn't store or distribute music; it plays tracks from public platforms. Users are responsible for respecting copyright and each platform's rules."],
   ["Will there be a macOS or mobile version?","For now Muse runs on Windows. Other platforms may come later."]]}
 };
 const colors = ["#e8e8ec,#55555c","#9a9aa2,#2a2a30","#c4c4ca,#3a3a40","#77777f,#1f1f24","#b0b0b7,#45454c"];
