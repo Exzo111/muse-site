@@ -4,15 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muse — музыкальный плеер</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+/* Шрифты (OFL) лежат на самом сайте, без запросов к Google: fonts/README.md */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/unbounded-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/unbounded-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* VOICE: тёмный, ночной, уверенный; как витрина хорошего десктопного приложения
    IDEA: орбита из логотипа: звук вращается вокруг M, всё на сайте лежит на этой орбите
    PICTURE: серебряная M в светящемся кольце над окном плеера с волной, эквалайзером и текстом песни
    COLOUR and TYPE: графит #111113, серебро логотипа как единственный акцент; Unbounded + Manrope
-   LAYOUT: герой на всю ширину, сетка возможностей, полоса загрузки, вопросы, подвал; отдельный экран подтверждения почты */
+   LAYOUT: герой на всю ширину, сетка возможностей, полоса загрузки, вопросы, подвал */
 :root{color-scheme:dark;--bg:#111113;--bg2:#18181b;--card:#1d1d21;--line:#2e2e33;--ink:#ededef;--mute:#9a9aa1;--acc:#c9c9cf;--acc2:#e4e4e8;--silver:linear-gradient(180deg,#fafafa,#a9a9b2 55%,#e6e6ea)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -98,17 +102,13 @@ summary::after{content:"+";color:var(--acc2);font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{color:var(--mute);margin-top:10px;max-width:60em}
 .faq{max-width:860px;margin-top:24px}
+.priv{max-width:860px;margin-top:24px;display:grid;gap:18px}
+.priv h3{margin:0 0 4px;font-size:17px}
+.priv p{margin:0;color:#cfced8}
+.priv a,footer a{color:var(--acc2)}
 footer{padding:32px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .legal{max-width:1240px;margin:0 auto 18px;font-size:13px;line-height:1.6;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-#confirm{min-height:100vh;display:none;place-items:center;padding:24px;background:radial-gradient(ellipse 60% 50% at 50% 40%,#ffffff14,transparent 70%)}
-.card{max-width:520px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,48px);box-shadow:0 40px 80px #0009}
-.card img{width:170px;height:auto;filter:drop-shadow(0 12px 24px #000)}
-.card h1{font-size:clamp(26px,4vw,34px);margin:18px 0 12px}
-.card p{color:#cfced8}
-.card .cta{justify-content:center;margin-top:26px}
-.ok{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffffff14;color:var(--acc2);font-size:24px;margin-top:-8px}
-body.cf #site{display:none}body.cf #confirm{display:grid}
 @media(max-width:900px){.hero .wrap,.dl .wrap{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{max-width:640px;width:100%;margin:0 auto}}
 @media(max-width:600px){.feat{grid-template-columns:minmax(0,1fr)}.app .in{grid-template-columns:minmax(0,1fr)}.list{display:none}.stage{aspect-ratio:1/1.2}.app{width:96%}.big{width:50%}nav .links a:not(.go){display:none}nav .tg{display:none}nav .wrap{gap:10px}}
 @media(prefers-reduced-motion:reduce){.spin,.wave span{animation:none}html{scroll-behavior:auto}}
@@ -181,19 +181,15 @@ body.cf #site{display:none}body.cf #confirm{display:grid}
   <div class="tgband"><div><h3 data-t="tgH"></h3><p data-t="tgS"></p></div><a class="btn main" href="https://t.me/MuseMusicc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="tgi"><path d="M21.4 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM8.9 14.1l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7-.3 3.4-1.8-4.7z"/></svg><span data-t="tgB"></span></a></div>
 </div></section>
 
-<footer><p class="legal" data-t="legal"></p><div class="wrap"><span>© 2026 Muse · <a href="https://t.me/MuseMusicc" target="_blank" rel="noopener">Telegram @MuseMusicc</a></span><span data-t="foot"></span></div></footer>
+<section class="band" id="privacy"><div class="wrap">
+  <h2 data-t="pH"></h2>
+  <p class="sub" data-t="pS"></p>
+  <div class="priv" id="privlist"></div>
+</div></section>
+
+<footer><p class="legal" data-t="legal"></p><div class="wrap"><span>© 2026 Muse · <a href="https://t.me/MuseMusicc" target="_blank" rel="noopener">Telegram @MuseMusicc</a> · <a href="mailto:musemusicccc@gmail.com">musemusicccc@gmail.com</a> · <a href="#privacy" data-t="pLink"></a></span><span data-t="foot"></span></div></footer>
 </div>
 
-<main id="confirm">
-  <div class="card">
-    <img class="lg" alt="Логотип Muse">
-    <div class="ok" id="cfIcon">✓</div>
-    <h1 id="cfTitle"></h1>
-    <p id="cfText"></p>
-    <div class="cta"><a class="btn" href="#top" id="cfHome" data-t="cfHome"></a></div>
-    <p class="note" data-t="cfClose"></p>
-  </div>
-</main>
 
 <script>
 {
@@ -220,11 +216,14 @@ ru:{navF:"Возможности",navQ:"Вопросы",navD:"Скачать",
  st1:"Скачайте Muse-Setup-win64.exe и установите, или распакуйте Muse-portable-win64.zip и держите все файлы в одной папке.",
  st2:"Запустите Muse. Если SmartScreen предупредит о неизвестном издателе, нажмите «Подробнее» и «Выполнить в любом случае».",
  st3:"Готово. Когда выйдет новая версия, Muse сама предложит обновиться одной кнопкой.",
- qH:"Вопросы",legal:"Muse — бесплатный некоммерческий проект. Приложение не хранит и не распространяет музыку: оно воспроизводит треки, которые уже опубликованы на сторонних площадках. Пользователь сам отвечает за соблюдение авторских прав и правил этих площадок. Muse не связан с SoundCloud, YouTube, Spotify, Яндекс Музыкой, VK и Apple Music; их названия принадлежат владельцам.",tgH:"Muse в Telegram",tgS:"Новые версии, планы и ответы на вопросы. Пишите, чего не хватает в плеере.",tgB:"Открыть канал",foot:"Треки в макете плеера придуманы для примера",
- cfOk:"Почта подтверждена",cfOkT:"Аккаунт Muse готов. Вернитесь в приложение, откройте «Профиль» и войдите с той же почтой и паролем.",
- cfErr:"Ссылка не сработала",cfExp:"Ссылку уже открывали или прошло слишком много времени. Попробуйте просто войти в Muse, а если не пустит, зарегистрируйтесь заново.",
- cfFail:"Не удалось подтвердить почту: {e}. Попробуйте ещё раз из приложения Muse.",cfHome:"На сайт Muse",cfClose:"Эту вкладку можно закрыть.",
- title:"Muse — музыкальный плеер",cfTitle:"Muse — подтверждение почты",logo:"Логотип Muse",
+ pH:"Конфиденциальность",pS:"Коротко: Muse не собирает о вас никаких данных.",pLink:"Конфиденциальность",
+ priv:[["Что хранит Muse","Библиотека, лайки, плейлисты, история поиска и настройки лежат только на вашем компьютере. Аккаунтов нет, разработчику ничего не отправляется: нет аналитики, рекламы и трекеров."],
+  ["Кто видит ваш IP-адрес","Когда вы ищете и слушаете музыку, Muse обращается к выбранным площадкам (SoundCloud, YouTube, Spotify, Яндекс Музыка и другие) и к сервисам текстов песен (LRCLIB, Genius). Они видят ваш IP-адрес и запросы, как если бы вы открыли их сайт. Для проверки обновлений Muse обращается к GitHub."],
+  ["Ключи и токены","Если вы вводите свои ключи Spotify, Genius или токен Яндекса, они хранятся в Диспетчере учётных данных Windows на вашем компьютере и отправляются только в соответствующий сервис."],
+  ["Этот сайт","Сайт не использует cookie, аналитику и внешние шрифты. В браузере запоминается только выбранный язык. Хостинг Cloudflare Pages может вести обычные технические журналы."],
+  ["Связь","Вопросы о данных, жалобы правообладателей и другие обращения: musemusicccc@gmail.com. Мы отвечаем и удаляем спорный контент из материалов проекта как можно быстрее."]],
+ qH:"Вопросы",legal:"Muse — бесплатный некоммерческий проект. Приложение не хранит и не распространяет музыку: оно воспроизводит треки, которые уже опубликованы на сторонних площадках. Пользователь сам отвечает за соблюдение авторских прав и правил этих площадок. Muse не связан с SoundCloud, YouTube, Spotify, Яндекс Музыкой, VK и Apple Music; их названия принадлежат владельцам. Жалобы правообладателей: musemusicccc@gmail.com.",tgH:"Muse в Telegram",tgS:"Новые версии, планы и ответы на вопросы. Пишите, чего не хватает в плеере.",tgB:"Открыть канал",foot:"Треки в макете плеера придуманы для примера",
+ title:"Muse — музыкальный плеер",logo:"Логотип Muse",
  tracks:["Ночной город","Северный свет","Пыль и неон","Тёплый шум","Волны"],
  feats:[["Один поиск по пяти площадкам","SoundCloud, YouTube Music, YouTube, Spotify и Яндекс Музыка в одной выдаче. Если трек есть на SoundCloud, играет оттуда, если нет, Muse найдёт его на YouTube."],
   ["Быстрый старт, только полные треки","Трек начинает играть почти сразу, без скачивания: временный кэш до 2 ГБ. Обрезанные превью Muse пропускает и находит полную версию."],
@@ -235,7 +234,7 @@ ru:{navF:"Возможности",navQ:"Вопросы",navD:"Скачать",
  faq:[["Куда пропадают треки, которые я не скачивал?","Они лежат во временном кэше до 2 ГБ, самые старые удаляются сами. Если трек снова понадобится, Muse загрузит его заново за пару секунд."],
   ["Лайк скачивает трек?","Нет. Лайк и плейлист только запоминают трек в библиотеке. Скачивает лишь кнопка «Скачать» в меню трека (правый клик)."],
   ["Нужна ли регистрация?","Нет. Muse работает без аккаунта: библиотека, лайки и плейлисты хранятся на вашем компьютере."],
-  ["Почему трек с Яндекса играет с YouTube?","Яндекс отдаёт звук только подписчикам. Muse находит тот же трек на SoundCloud или YouTube и играет оттуда. Защиту площадок Muse не обходит."],
+  ["Почему трек с Яндекса играет с YouTube?","Яндекс отдаёт звук только подписчикам. Muse находит тот же трек на SoundCloud или YouTube и играет оттуда. Muse не снимает защиту DRM и не открывает платный контент."],
   ["Как обновлять Muse?","Ничего скачивать заново не нужно. Muse сама проверяет новые версии и предлагает обновиться одной кнопкой."],
   ["Windows пишет «Система Windows защитила ваш компьютер»","Это стандартное предупреждение SmartScreen для приложений без платной цифровой подписи. Нажмите «Подробнее», затем «Выполнить в любом случае»."],
   ["Muse хранит или раздаёт музыку?","Нет. Muse не хранит и не распространяет музыку, а воспроизводит треки с открытых площадок. За соблюдение авторских прав и правил этих площадок отвечает сам пользователь."],
@@ -250,11 +249,14 @@ en:{navF:"Features",navQ:"FAQ",navD:"Download",
  st1:"Download Muse-Setup-win64.exe and install it, or unzip Muse-portable-win64.zip and keep all the files in one folder.",
  st2:"Run Muse. If SmartScreen warns about an unknown publisher, click “More info” and “Run anyway”.",
  st3:"That's it. When a new version comes out, Muse offers to update in one click.",
- qH:"FAQ",legal:"Muse is a free, non-commercial project. The app doesn't store or distribute music: it plays tracks already published on third-party platforms. Users are responsible for respecting copyright and the rules of those platforms. Muse is not affiliated with SoundCloud, YouTube, Spotify, Yandex Music, VK or Apple Music; their names belong to their owners.",tgH:"Muse on Telegram",tgS:"New versions, plans and answers to your questions. Tell us what the player is missing.",tgB:"Open the channel",foot:"Tracks in the player mock-up are made up for illustration",
- cfOk:"Email confirmed",cfOkT:"Your Muse account is ready. Go back to the app, open “Profile” and sign in with the same email and password.",
- cfErr:"The link didn't work",cfExp:"The link was already used or has expired. Try signing in to Muse; if that fails, sign up again.",
- cfFail:"Couldn't confirm your email: {e}. Please try again from the Muse app.",cfHome:"Go to the Muse site",cfClose:"You can close this tab.",
- title:"Muse — music player",cfTitle:"Muse — email confirmation",logo:"Muse logo",
+ pH:"Privacy",pS:"In short: Muse doesn't collect any data about you.",pLink:"Privacy",
+ priv:[["What Muse stores","Your library, likes, playlists, search history and settings stay on your computer. There are no accounts and nothing is sent to the developer: no analytics, ads or trackers."],
+  ["Who sees your IP address","When you search and listen, Muse contacts the platforms you use (SoundCloud, YouTube, Spotify, Yandex Music and others) and lyrics services (LRCLIB, Genius). They see your IP address and requests, just as if you opened their website. Muse checks GitHub for updates."],
+  ["Keys and tokens","If you enter your own Spotify or Genius keys or a Yandex token, they are stored in Windows Credential Manager on your computer and sent only to that service."],
+  ["This website","This site uses no cookies, analytics or external fonts. Your browser only remembers the language you chose. The Cloudflare Pages hosting may keep standard technical logs."],
+  ["Contact","Data questions, copyright complaints and other requests: musemusicccc@gmail.com. We respond and remove disputed material from the project as quickly as possible."]],
+ qH:"FAQ",legal:"Muse is a free, non-commercial project. The app doesn't store or distribute music: it plays tracks already published on third-party platforms. Users are responsible for respecting copyright and the rules of those platforms. Muse is not affiliated with SoundCloud, YouTube, Spotify, Yandex Music, VK or Apple Music; their names belong to their owners. Copyright complaints: musemusicccc@gmail.com.",tgH:"Muse on Telegram",tgS:"New versions, plans and answers to your questions. Tell us what the player is missing.",tgB:"Open the channel",foot:"Tracks in the player mock-up are made up for illustration",
+ title:"Muse — music player",logo:"Muse logo",
  tracks:["Night City","Northern Light","Dust and Neon","Warm Noise","Waves"],
  feats:[["One search, five platforms","SoundCloud, YouTube Music, YouTube, Spotify and Yandex Music in one list. If a track is on SoundCloud it plays from there; if not, Muse finds it on YouTube."],
   ["Fast start, full tracks only","Tracks start almost instantly without downloading, from a temporary cache of up to 2 GB. Muse skips cut-down previews and finds the full version."],
@@ -265,7 +267,7 @@ en:{navF:"Features",navQ:"FAQ",navD:"Download",
  faq:[["Where do tracks I didn't download go?","They stay in a temporary cache of up to 2 GB, and the oldest are removed automatically. If you need a track again, Muse fetches it in a couple of seconds."],
   ["Does liking a track download it?","No. Likes and playlists only save the track to your library. Only the “Download” button in the track menu (right-click) downloads it."],
   ["Do I need an account?","No. Muse works without one: your library, likes and playlists are stored on your computer."],
-  ["Why does a Yandex track play from YouTube?","Yandex only streams audio to subscribers. Muse finds the same track on SoundCloud or YouTube and plays it from there. Muse doesn't bypass any platform protection."],
+  ["Why does a Yandex track play from YouTube?","Yandex only streams audio to subscribers. Muse finds the same track on SoundCloud or YouTube and plays it from there. Muse doesn't remove DRM and doesn't unlock paid content."],
   ["How do I update Muse?","No need to download anything again. Muse checks for new versions and updates in one click."],
   ["Windows says “Windows protected your PC”","That's the standard SmartScreen warning for apps without a paid code-signing certificate. Click “More info”, then “Run anyway”."],
   ["Does Muse store or distribute music?","No. Muse doesn't store or distribute music; it plays tracks from public platforms. Users are responsible for respecting copyright and each platform's rules."],
@@ -278,41 +280,25 @@ document.getElementById('wave').innerHTML = Array.from({length:28},(_,i)=>`<span
 const btn = document.getElementById('dlbtn');
 btn.href = DOWNLOAD_URL;
 
-/* Страница подтверждения почты: #confirmed или параметры, с которыми Supabase возвращает пользователя */
-const h = location.hash.slice(1), s = location.search;
-const params = new URLSearchParams(h.includes('=') ? h : s.slice(1));
-const err = params.get('error_description') || params.get('error');
 let lang = 'ru';
-function isAuth() {
-  const hh = location.hash.slice(1);
-  return (hh === 'confirmed' || /access_token|type=(signup|email|recovery)|[?&]code=/.test(location.hash + location.search) || !!err) && hh !== 'top';
-}
-function route() {
-  document.body.classList.toggle('cf', isAuth());
-  document.title = T[lang][isAuth() ? 'cfTitle' : 'title'];
-}
 function render(l) {
   lang = T[l] ? l : 'ru';
   const d = T[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = d[el.dataset.t]; });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
-  document.querySelectorAll('img.big, .card img').forEach(i => i.alt = d.logo);
+  document.querySelectorAll('img.big').forEach(i => i.alt = d.logo);
   document.getElementById('dlnote').textContent = d.dN;
   document.getElementById('tracks').innerHTML = d.tracks.map((t,i) => `<div class="tr${i==0?' on':''}"><span class="cv" style="background:linear-gradient(135deg,${colors[i]})"></span><b>${esc(t)}</b></div>`).join('');
   document.getElementById('feat').innerHTML = d.feats.map((f,i) => `<article class="f"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[fic[i]]}</svg><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></article>`).join('');
   document.getElementById('faqlist').innerHTML = d.faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
-  document.getElementById('cfIcon').textContent = err ? '!' : '✓';
-  document.getElementById('cfTitle').textContent = err ? d.cfErr : d.cfOk;
-  document.getElementById('cfText').textContent = !err ? d.cfOkT : /expired|otp/i.test(err) ? d.cfExp : d.cfFail.replace('{e}', err.replace(/\+/g,' '));
-  route();
+  document.title = d.title;
+  document.getElementById('privlist').innerHTML = d.priv.map(q => `<div><h3>${esc(q[0])}</h3><p>${esc(q[1])}</p></div>`).join('');
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
   render(b.dataset.l);
   try { localStorage.setItem('muse-lang', lang); } catch(_){}
 }));
-document.getElementById('cfHome').addEventListener('click', e => { e.preventDefault(); try { history.replaceState(null,'',location.pathname); } catch(_){} location.hash = 'top'; document.body.classList.remove('cf'); document.title = T[lang].title; });
-window.addEventListener('hashchange', route);
 let saved = null;
 try { saved = localStorage.getItem('muse-lang'); } catch(_){}
 const ql = new URLSearchParams(location.search).get('lang');
